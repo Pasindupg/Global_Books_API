@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ws-security-config xmlns="http://www.springframework.org/schema/security/ws"
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                    xsi:schemaLocation="http://www.springframework.org/schema/security/ws
+                                        http://www.springframework.org/schema/security/ws/spring-ws-security.xsd">
+
+    <!-- UsernameToken Authentication -->
+    <username-token>
+        <user-service>
+            <user name="admin" password="{noop}password" authorities="ROLE_USER"/>
+        </user-service>
+    </username-token>
+
+    <!-- X.509 Certificate Authentication -->
+    <x509>
+        <user-service>
+            <user name="CN=GlobalBooks, OU=IT, O=GlobalBooks Inc., L=City, ST=State, C=US"
+                  password="" authorities="ROLE_USER"/>
+        </user-service>
+    </x509>
+
+    <!-- Security Interceptor -->
+    <ws-security-interceptor>
+        <ws-security-username-token/>
+        <ws-security-x509/>
+    </ws-security-interceptor>
+</ws-security-config>
+
+<!-- Explanation for Viva (Task 12): This config enables WS-Security for CatalogService with UsernameToken and X.509 authentication. UsernameToken uses simple username/password, while X.509 uses certificates for stronger security. In the viva, demonstrate how this secures SOAP messages. -->

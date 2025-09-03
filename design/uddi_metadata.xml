@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uddi:save_business xmlns:uddi="urn:uddi-org:api_v3">
+  <businessEntity businessKey="uddi:globalbooks.com:business-entity">
+    <name xml:lang="en">GlobalBooks Inc.</name>
+    <description xml:lang="en">E-commerce platform for book sales</description>
+    <businessServices>
+      <businessService serviceKey="uddi:globalbooks.com:catalog-service" businessKey="uddi:globalbooks.com:business-entity">
+        <name xml:lang="en">CatalogService</name>
+        <description xml:lang="en">SOAP service for book catalog operations</description>
+        <bindingTemplates>
+          <bindingTemplate bindingKey="uddi:globalbooks.com:catalog-binding" serviceKey="uddi:globalbooks.com:catalog-service">
+            <description xml:lang="en">SOAP binding for CatalogService</description>
+            <accessPoint useType="endpoint">http://localhost:8080/CatalogService</accessPoint>
+            <tModelInstanceDetails>
+              <tModelInstanceInfo tModelKey="uddi:globalbooks.com:catalog-wsdl">
+                <description xml:lang="en">Reference to CatalogService WSDL</description>
+                <instanceDetails>
+                  <overviewDoc>
+                    <description xml:lang="en">WSDL document for CatalogService</description>
+                    <overviewURL>http://localhost:8080/CatalogService?wsdl</overviewURL>
+                  </overviewDoc>
+                </instanceDetails>
+              </tModelInstanceInfo>
+            </tModelInstanceDetails>
+          </bindingTemplate>
+        </bindingTemplates>
+      </businessService>
+    </businessServices>
+  </businessEntity>
+</uddi:save_business>
+
+<!-- Explanation for Viva (Task 4): This UDDI metadata enables dynamic discovery of the CatalogService by clients. The businessEntity represents GlobalBooks, the businessService describes the CatalogService, and the bindingTemplate provides the endpoint and WSDL reference. In the viva, I can explain how UDDI supports loose coupling by allowing runtime service lookup, essential for SOA scalability. -->

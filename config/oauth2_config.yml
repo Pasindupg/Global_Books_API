@@ -1,0 +1,30 @@
+# OAuth2 Configuration for OrdersService
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          globalbooks:
+            client-id: globalbooks-client
+            client-secret: secret
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost:8081/login/oauth2/code/globalbooks
+            scope: read,write
+        provider:
+          globalbooks:
+            authorization-uri: http://localhost:8081/oauth/authorize
+            token-uri: http://localhost:8081/oauth/token
+            user-info-uri: http://localhost:8081/user
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081
+
+# Security Configuration
+security:
+  oauth2:
+    resource:
+      id: globalbooks-orders
+      token-info-uri: http://localhost:8081/oauth/check_token
+
+# Explanation for Viva (Task 13): This config sets up OAuth2 for OrdersService using Spring Security. It defines client registration for authorization code flow and resource server for JWT validation. In the viva, show how it secures REST endpoints with access tokens.

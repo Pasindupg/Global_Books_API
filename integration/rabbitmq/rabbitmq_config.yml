@@ -1,0 +1,65 @@
+# RabbitMQ Configuration for GlobalBooks SOA
+
+exchanges:
+  - name: payments_exchange
+    type: direct
+    durable: true
+    description: "Exchange for payment processing messages"
+
+  - name: shipping_exchange
+    type: direct
+    durable: true
+    description: "Exchange for shipping processing messages"
+
+  - name: dead_letter_exchange
+    type: direct
+    durable: true
+    description: "Exchange for dead letter messages"
+
+queues:
+  - name: payments_queue
+    durable: true
+    bindings:
+      - exchange: payments_exchange
+        routing_key: payment.process
+    description: "Queue for payment processing requests"
+
+  - name: shipping_queue
+    durable: true
+    bindings:
+      - exchange: shipping_exchange
+        routing_key: shipping.process
+    description: "Queue for shipping processing requests"
+
+  - name: dead_letter_queue
+    durable: true
+    bindings:
+      - exchange: dead_letter_exchange
+        routing_key: dead.letter
+    description: "Queue for failed messages"
+
+# QoS Settings
+qos:
+  prefetch_count: 5
+  persistent_messages: true
+  publisher_confirms: true
+
+# Error Handling
+error_handling:
+  dead_letter_exchange: dead_letter_exchange
+  dead_letter_routing_key: dead.letter
+  message_ttl: 86400000  # 24 hours
+  retry_attempts: 3
+
+# Connection Settings
+connection:
+  host: localhost
+  port: 5672
+  username: guest
+  password: guest
+  vhost: /
+
+# Monitoring
+monitoring:
+  enable: true
+  metrics_interval: 30000  # 30 seconds

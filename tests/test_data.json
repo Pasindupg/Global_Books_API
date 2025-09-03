@@ -1,0 +1,33 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "Java SOA",
+      "author": "Author A",
+      "price": 29.99
+    },
+    {
+      "id": 2,
+      "title": "Microservices",
+      "author": "Author B",
+      "price": 39.99
+    }
+  ],
+  "orders": [
+    {
+      "orderId": 456,
+      "customerId": 123,
+      "bookId": 1,
+      "quantity": 2,
+      "status": "created",
+      "totalPrice": 59.98
+    }
+  ],
+  "customers": [
+    {
+      "id": 123,
+      "name": "John Doe",
+      "email": "john@example.com"
+    }
+  ]
+}

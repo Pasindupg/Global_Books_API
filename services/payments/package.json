@@ -1,0 +1,30 @@
+{
+  "name": "payments-service",
+  "version": "1.0.0",
+  "description": "PaymentsService for GlobalBooks SOA",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "soa",
+    "microservices",
+    "payments",
+    "rabbitmq",
+    "express"
+  ],
+  "author": "GlobalBooks Team",
+  "license": "MIT",
+  "dependencies": {
+    "amqplib": "^0.10.3",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
